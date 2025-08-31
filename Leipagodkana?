@@ -1,0 +1,66 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local spawnEvent = ReplicatedStorage:WaitForChild("SpawnItem")
+
+-- UI References
+local categoryTabs = {
+	Pet = script.Parent:WaitForChild("PetSpawnerFrame"),
+	Seed = script.Parent:WaitForChild("SeedSpawnerFrame"),
+	Egg = script.Parent:WaitForChild("EggSpawnerFrame"),
+}
+
+-- Example Pet Spawner
+local petFrame = categoryTabs.Pet
+local petDropdown = petFrame:WaitForChild("PetDropdown")
+local petWeightBox = petFrame:WaitForChild("WeightBox")
+local petAgeBox = petFrame:WaitForChild("AgeBox")
+local petSpawnButton = petFrame:WaitForChild("SpawnButton")
+
+local selectedPet = "Raccoon"
+
+petDropdown.MouseButton1Click:Connect(function()
+	-- TODO: make real dropdown; cycling example
+	if selectedPet == "Raccoon" then
+		selectedPet = "Dog"
+	else
+		selectedPet = "Raccoon"
+	end
+	petDropdown.Text = "Pet: " .. selectedPet
+end)
+
+petSpawnButton.MouseButton1Click:Connect(function()
+	local stats = {
+		WeightKG = tonumber(petWeightBox.Text) or 10,
+		Age = tonumber(petAgeBox.Text) or 1,
+	}
+	spawnEvent:FireServer("Pet", selectedPet, stats)
+end)
+
+-- Example Seed Spawner
+local seedFrame = categoryTabs.Seed
+local seedDropdown = seedFrame:WaitForChild("SeedDropdown")
+local seedTimeBox = seedFrame:WaitForChild("GrowthTimeBox")
+local seedSpawnButton = seedFrame:WaitForChild("SpawnButton")
+
+local selectedSeed = "Tomato"
+
+seedSpawnButton.MouseButton1Click:Connect(function()
+	local stats = {
+		GrowthTime = tonumber(seedTimeBox.Text) or 60,
+	}
+	spawnEvent:FireServer("Seed", selectedSeed, stats)
+end)
+
+-- Example Egg Spawner
+local eggFrame = categoryTabs.Egg
+local eggDropdown = eggFrame:WaitForChild("EggDropdown")
+local eggTimeBox = eggFrame:WaitForChild("HatchTimeBox")
+local eggSpawnButton = eggFrame:WaitForChild("SpawnButton")
+
+local selectedEgg = "ChickenEgg"
+
+eggSpawnButton.MouseButton1Click:Connect(function()
+	local stats = {
+		HatchTime = tonumber(eggTimeBox.Text) or 120,
+	}
+	spawnEvent:FireServer("Egg", selectedEgg, stats)
+end)
